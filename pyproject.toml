@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "biomesh-toolkit"
+version = "0.1.0"
+description = "Open-source mesh inspection and porosity tools for biomedical 3D engineering"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dependencies = [
+  "numpy>=1.26",
+  "trimesh>=4.5,<5.0",
+]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.40,<2.0"]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["biomesh*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
